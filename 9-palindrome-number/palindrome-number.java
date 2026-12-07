@@ -4,12 +4,12 @@ class Solution {
             return false;
         }
         int temp = x;
-        int res = 0;
+        int n = 0;
         while(temp>0){
             int rem = temp%10;
-            res = res*10 + rem;
+            n = (n*10)+rem;
             temp/=10;
         }
-        return res==x;
+        return n==x;
     }
 }
