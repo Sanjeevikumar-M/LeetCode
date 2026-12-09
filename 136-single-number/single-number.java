@@ -1,15 +1,13 @@
 class Solution {
     public int singleNumber(int[] nums) {
-        HashMap<Integer,Integer> map = new HashMap<>();
-
+        Set<Integer> set = new HashSet<>();
         for(int i:nums){
-            map.put(i,map.getOrDefault(i,0)+1);
-        }
-        for(int key:map.keySet()){
-            if(map.get(key)==1){
-                return key;
+            if(!set.contains(i)){
+                set.add(i);
+            }else{
+                set.remove(i);
             }
         }
-        return -1;
+        return set.iterator().next();
     }
 }
